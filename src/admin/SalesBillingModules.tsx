@@ -108,12 +108,12 @@ export function BillingDashboardCards() {
   const [data, setData] = useState<{ openQuotes: number; outstanding: number; overdue: number; monthRevenue: number } | null>(null);
   useEffect(() => { getBillingDashboard().then(setData).catch(() => setData(null)); }, []);
   const cards = [
-    ["Open offertes", data?.openQuotes ?? "—", FileText, "Concept en verzonden"],
-    ["Openstaand", data ? money.format(data.outstanding) : "—", CircleDollarSign, "Nog te ontvangen, incl. btw"],
-    ["Achterstallig", data ? money.format(data.overdue) : "—", CreditCard, "Vervaldatum verstreken, incl. btw"],
-    ["Gefactureerd deze maand", data ? money.format(data.monthRevenue) : "—", ReceiptText, "Gefinaliseerde facturen, excl. btw"],
+    ["Open offertes", data?.openQuotes ?? "—", FileText, "Concept en verzonden", "/admin/billing?section=quotes"],
+    ["Openstaand", data ? money.format(data.outstanding) : "—", CircleDollarSign, "Nog te ontvangen, incl. btw", "/admin/billing?section=payments"],
+    ["Achterstallig", data ? money.format(data.overdue) : "—", CreditCard, "Vervaldatum verstreken, incl. btw", "/admin/billing?section=payments"],
+    ["Gefactureerd deze maand", data ? money.format(data.monthRevenue) : "—", ReceiptText, "Gefinaliseerde facturen, excl. btw", "/admin/billing?section=invoices"],
   ] as const;
-  return <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(([label, value, Icon, caption]) => <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Icon size={18} /></div><p className="text-sm text-slate-500">{label}</p><strong className="mt-1 block text-2xl font-bold">{value}</strong><span className="mt-1 block text-xs text-slate-400">{caption}</span></article>)}</section>;
+  return <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{cards.map(([label, value, Icon, caption, href]) => <a key={label} href={href} aria-label={`${label}: ${value}. Open ${label.toLowerCase()}`} className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-400 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"><div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Icon size={18} /></div><p className="text-sm text-slate-500">{label}</p><strong className="mt-1 block text-2xl font-bold">{value}</strong><span className="mt-1 block text-xs text-slate-400">{caption}</span></a>)}</section>;
 }
 
 export function CompanyProfileModule() {

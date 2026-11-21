@@ -184,27 +184,27 @@ export default function AdminControlCenterV3() {
 
 function Dashboard({ overview, customers, domains, websites, loading }: { overview: Overview; customers: Customer[]; domains: Domain[]; websites: Website[]; loading: boolean }) {
   const cards = [
-    ["Klanten", overview.customers, Users, "Actieve en historische klantrecords"],
-    ["Domeinen", overview.domains, Globe2, "DNS- en mailconfiguraties"],
-    ["Websites", overview.websites, MonitorSmartphone, "GitHub/Lovable-projecten"],
-    ["Acties nodig", overview.checksNeedingAttention, CircleAlert, "Actuele warnings en failures"],
+    ["Klanten", overview.customers, Users, "Actieve en historische klanten", "/admin?section=customers"],
+    ["Domeinen", overview.domains, Globe2, "DNS- en mailinstellingen", "/admin?section=domains"],
+    ["Websites", overview.websites, MonitorSmartphone, "Gekoppelde websites", "/admin?section=websites"],
+    ["Acties nodig", overview.checksNeedingAttention, CircleAlert, "Open meldingen uit de monitoring", "/admin?section=monitoring"],
   ] as const;
   return (
     <div className="space-y-6">
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(([label, value, Icon, caption]) => <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" key={label}><div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Icon size={18} /></div><p className="text-sm text-slate-500">{label}</p><strong className="mt-1 block text-3xl font-bold">{loading ? "—" : value}</strong><span className="mt-1 block text-xs text-slate-400">{caption}</span></article>)}
+        {cards.map(([label, value, Icon, caption, href]) => <a href={href} aria-label={`${label}: ${loading ? "laden" : value}. Open ${label.toLowerCase()}`} className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-400 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900" key={label}><div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100"><Icon size={18} /></div><p className="text-sm text-slate-500">{label}</p><strong className="mt-1 block text-3xl font-bold">{loading ? "—" : value}</strong><span className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-400"><span>{caption}</span><span aria-hidden="true" className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-600">→</span></span></a>)}
       </section>
-      <section aria-label="Monitoringstatus" className="rounded-2xl border border-border bg-card px-5 py-4 shadow-sm">
+      <a href="/admin?section=monitoring" aria-label="Monitoringstatus, open Monitoring" className="block rounded-2xl border border-border bg-card px-5 py-4 shadow-sm transition hover:border-slate-400 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
         <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div><dt className="text-xs text-muted-foreground">Automatische monitoring</dt><dd className="mt-1 text-sm font-semibold"><Badge tone="success">ACTIEF</Badge></dd></div>
+          <div><dt className="text-xs text-muted-foreground">Automatische monitoring</dt><dd className="mt-1 text-sm font-semibold"><Badge tone="success">Actief</Badge></dd></div>
           <div><dt className="text-xs text-muted-foreground">Laatste run</dt><dd className="mt-1 text-sm font-semibold">{overview.lastMonitoringAt ? new Date(overview.lastMonitoringAt).toLocaleString("nl-NL") : "Nog geen run"}</dd></div>
           <div><dt className="text-xs text-muted-foreground">Status</dt><dd className="mt-1 break-words text-sm font-semibold">{statusLabel(overview.lastMonitoringStatus)}{overview.checksNeedingAttention ? <span className="block text-xs font-normal text-muted-foreground">{overview.checksNeedingAttention} open melding(en), zie Monitoring</span> : null}</dd></div>
           <div><dt className="text-xs text-muted-foreground">Planning</dt><dd className="mt-1 text-sm font-semibold">Dagelijks automatisch</dd></div>
         </dl>
-      </section>
+      </a>
       <BillingDashboardCards />
       <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
-        <Panel title="Beheerde omgeving" subtitle="Echte data uit Supabase; geen demo-records.">{customers.length === 0 ? <Empty>Nog geen klanten.</Empty> : <div className="space-y-3">{customers.slice(0, 6).map((customer) => <div key={customer.id} className="flex items-center justify-between rounded-xl border border-slate-100 px-4 py-3"><div><strong className="text-sm">{customer.company_name}</strong><span className="mt-0.5 block text-xs text-slate-400">{customer.email || "Geen e-mail"}</span></div><Badge tone={customer.status === "ACTIVE" ? "success" : "neutral"}>{customer.status}</Badge></div>)}</div>}</Panel>
+        <Panel title="Beheerde omgeving" subtitle="Echte data uit Supabase; geen demo-records.">{customers.length === 0 ? <Empty>Nog geen klanten.</Empty> : <div className="space-y-3">{customers.slice(0, 6).map((customer) => <a href="/admin?section=customers" key={customer.id} className="flex items-center justify-between rounded-xl border border-slate-100 px-4 py-3 transition hover:border-slate-300 hover:bg-slate-50"><div><strong className="text-sm">{customer.company_name}</strong><span className="mt-0.5 block text-xs text-slate-400">{customer.email || "Geen e-mail"}</span></div><Badge tone={customer.status === "ACTIVE" ? "success" : "neutral"}>{customer.status === "ACTIVE" ? "Actief" : customer.status === "LEAD" ? "Lead" : customer.status}</Badge></a>)}</div>}</Panel>
         <Panel title="Providerstatus" subtitle="Vaste Vedantix-stack."><div className="space-y-3 text-sm"><ProviderRow label="Websitehosting" value="Lovable" /><ProviderRow label="Source control" value="GitHub" /><ProviderRow label="Database & Auth" value="Supabase" /><ProviderRow label="E-mail" value="Migadu" /><ProviderRow label="DNS Vedantix" value={domains[0]?.dns_provider || "Nog onbekend"} /><ProviderRow label="Website records" value={`${websites.length} gekoppeld`} /></div></Panel>
       </div>
     </div>
