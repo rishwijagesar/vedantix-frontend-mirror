@@ -54,8 +54,9 @@ for (const [path,codes,quoteBased = false] of [
     assert(schemas.some(s=>s["@type"]==="Service"),path+" service schema missing");
     assert(schemas.some(s=>s["@type"]==="FAQPage"),path+" FAQ schema missing");
     const text=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ");
-    if (quoteBased) assert(text.includes("vast maandbedrag op offerte"), path + " quote pricing missing");
-    for(const code of codes) { const p=products.find(p=>p.code===code); assert(p,code+" catalog entry missing"); assert(text.includes(money(p.price_ex_vat)),code+" current price missing"); }
+    // Publieke pagina's tonen bewust geen bedragen meer: elk project krijgt een voorstel op maat.
+    assert(text.includes("Een voorstel op maat"), path + " custom proposal section missing");
+    for(const code of codes) { const p=products.find(p=>p.code===code); if(p) assert(!text.includes(money(p.price_ex_vat)),code+" amount must not be shown publicly"); }
   }
 }
-console.log("Service routes, exact catalog prices and SSR canonical/structured data verified.");
+console.log("Service routes show no amounts; SSR canonical/structured data verified.");
