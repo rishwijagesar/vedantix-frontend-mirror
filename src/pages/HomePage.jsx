@@ -321,7 +321,7 @@ export default function HomePage() {
         <div className="pricing-grid">
           <div className="p-card">
             <div className="p-name">Starter</div>
-            <div className="p-price"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="p-price"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="p-desc">Eenmalig — ideaal voor starters</div>
             <ul className="p-list">
               <li>1-pagina professionele website</li><li>Mobielvriendelijk design</li>
@@ -333,7 +333,7 @@ export default function HomePage() {
           <div className="p-card hot">
             <div className="hot-badge">MEEST GEKOZEN</div>
             <div className="p-name">Business</div>
-            <div className="p-price"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="p-price"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="p-desc">Eenmalig — voor groeiende bedrijven</div>
             <ul className="p-list">
               <li>Tot 5 pagina's</li><li>Mobielvriendelijk design</li>
@@ -345,7 +345,7 @@ export default function HomePage() {
           </div>
           <div className="p-card">
             <div className="p-name">Premium</div>
-            <div className="p-price"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="p-price"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="p-desc">Eenmalig — voor serieuze ondernemers</div>
             <ul className="p-list">
               <li>Tot 10 pagina's</li><li>Custom design op maat</li>

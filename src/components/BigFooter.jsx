@@ -61,7 +61,6 @@ const COMPANY_LINKS = [
   ["/over-ons", "Over Vedantix"],
   ["/proces", "Werkwijze"],
   ["/resultaten", "Resultaten"],
-  ["/prijzen", "Prijzen"],
   ["/voorwie", "Voor wie"],
   ["/blog", "Blog"],
   ["/faq", "Veelgestelde vragen"],

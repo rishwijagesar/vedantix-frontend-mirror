@@ -50,7 +50,6 @@ export default function Hero({ clients = null }) {
           </p>
           <div className="vx-hero__actions">
             <a className="vx-btn vx-btn--primary" href={SCAN_URL}>Plan een kennismaking <ArrowRight aria-hidden="true" /></a>
-            <a className="vx-btn vx-btn--ghost" href="/prijzen">Bekijk prijzen</a>
           </div>
           <p className="vx-hero__note">Vrijblijvend kennismaken. De bedrijfsscan is gratis.</p>
           <ul className="vx-hero__chips" aria-label="Waarom Vedantix">

@@ -658,11 +658,8 @@ export default function VoorWie() {
                   <p>Daar helpen wij bij.</p>
                 </div>
                 <div className="voorwie-actions" aria-label="Belangrijkste acties">
-                  <Link className="voorwie-btn voorwie-btn-primary" to="/prijzen">
-                    Bekijk onze pakketten <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <Link className="voorwie-btn voorwie-btn-secondary" to="/contact#contact-form">
-                    Plan een bedrijfsscan
+                  <Link className="voorwie-btn voorwie-btn-primary" to="/contact#contact-form">
+                    Plan een bedrijfsscan <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -824,8 +821,8 @@ export default function VoorWie() {
                 </div>
 
                 <div className="voorwie-actions" aria-label="Volgende stap">
-                  <Link className="voorwie-btn voorwie-btn-primary" to="/prijzen">
-                    Bekijk onze pakketten <ArrowRight size={18} aria-hidden="true" />
+                  <Link className="voorwie-btn voorwie-btn-primary" to="/contact#contact-form">
+                    Vraag een voorstel aan <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                   <Link className="voorwie-btn voorwie-btn-secondary" to="/online-groei-audit">
                     Vraag een gratis Online Groei Audit aan

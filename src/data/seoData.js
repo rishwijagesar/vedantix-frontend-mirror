@@ -887,7 +887,7 @@ export const blogPosts = [
     ],
     internalLinks: [
       { label: "Bekijk wat Vedantix oplevert", path: "/resultaten" },
-      { label: "Bekijk pakketten", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
     ],
     ctaLink: "/online-groei-audit",
     ctaLabel: "Ontdek waar je online kansen mist →",
@@ -933,7 +933,7 @@ export const blogPosts = [
       },
     ],
     internalLinks: [
-      { label: "Bekijk alle pakketten en prijzen", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
       { label: "Plan een kennismaking", path: "/contact" },
     ],
     ctaLink: "/online-groei-audit",
@@ -1168,7 +1168,7 @@ export const blogPosts = [
       },
     ],
     internalLinks: [
-      { label: "Bekijk pakketten", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
       { label: "Bekijk waarom Vedantix anders is", path: "/groeimodel" },
     ],
     ctaLink: "/online-groei-audit",
@@ -1343,7 +1343,6 @@ export const blogPosts = [
 
 export const basePages = [
   { path: "/", priority: "1.0" },
-  { path: "/prijzen", priority: "0.8" },
   { path: "/resultaten", priority: "0.8" },
   { path: "/online-groei-audit", priority: "0.9" },
   { path: "/ai-vindbaarheid", priority: "0.9" },

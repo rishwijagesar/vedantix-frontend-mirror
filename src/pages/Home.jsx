@@ -252,7 +252,7 @@ export default function Home({ initialCases = null }) {
                     <li><Check aria-hidden="true" />Gericht op lokale vindbaarheid</li>
                     <li><Check aria-hidden="true" />Vaste prijzen, vooraf bekend</li>
                   </ul>
-                  <a className="vx-btn vx-btn--outline vx-btn--block" href="/prijzen">Bekijk alle prijzen <ArrowRight aria-hidden="true" /></a>
+                  <a className="vx-btn vx-btn--outline vx-btn--block" href="/contact#contact-form">Vraag een voorstel aan <ArrowRight aria-hidden="true" /></a>
                 </article>
               </div>
             </div>

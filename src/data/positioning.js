@@ -14,7 +14,7 @@ export const SOFTWARE_FAQS = [
   { question: "Hoe gebruikt Vedantix AI bij de ontwikkeling?", answer: "AI versnelt de ontwikkeling. Vedantix controleert de code en test de afgesproken processen, rollen en foutgevallen. Jouw team beoordeelt de functionaliteit voor livegang." },
   { question: "Hoe spreken we beveiliging en beheer af?", answer: "Vooraf leggen we vast welke toegangsrechten en waar passend MFA nodig zijn, welke frequenties en bewaartermijnen gelden voor back-ups en hersteltests, wie updates en monitoring opvolgt en hoe gegevens worden verwerkt. De maatregelen, verantwoordelijkheden en vastlegging van controles stemmen we af op jouw project." },
   { question: "Kan mijn team later uitbreiden of overstappen?", answer: "We bouwen in afgesproken fases. Nieuwe functies, extra gebruik en veranderingen krijgen een heldere scope en prijsafspraak. Onboarding en actueel bijgehouden instructies vallen binnen de afgesproken dienstverlening. Overdracht, documentatie en exportmogelijkheden leggen we vooraf op afspraak vast." },
-  { question: "Maakt Vedantix nog websites en hosting?", answer: "Ja. Website laten maken, hosting, zakelijke e-mail en vindbaarheid blijven volwaardige diensten. Websitepakketten hebben hun bestaande eenmalige prijzen en geen verplicht maandabonnement. De actuele websiteprijzen en losse diensten staan op /prijzen." },
+  { question: "Maakt Vedantix nog websites en hosting?", answer: "Ja. Website laten maken, hosting, zakelijke e-mail en vindbaarheid blijven volwaardige diensten. Websitepakketten hebben hun bestaande eenmalige prijzen en geen verplicht maandabonnement. Je krijgt altijd een voorstel op maat." },
 ];
 
 export const SOFTWARE_STEPS = [

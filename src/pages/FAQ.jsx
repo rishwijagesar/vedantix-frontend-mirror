@@ -470,8 +470,8 @@ export default function FAQ() {
               </p>
 
               <div className="faq-cta-actions">
-                <Link className="faq-btn faq-btn-primary" to="/prijzen">
-                  Bekijk prijzen
+                <Link className="faq-btn faq-btn-primary" to="/contact#contact-form">
+                  Vraag een voorstel aan
                 </Link>
                 <a
                   className="faq-btn faq-btn-secondary"
