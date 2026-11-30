@@ -917,7 +917,7 @@ export const blogPosts = [
       {
         title: "Kies een pakket dat past bij je fase",
         text:
-          "Starters hebben vaak een professionele basis nodig. Groeiende ondernemers hebben meer zichtbaarheid en optimalisatie nodig. Het Pro-pakket past bij een website die doorlopend moet meegroeien. Actuele prijzen staan altijd op de prijzenpagina.",
+          "Starters hebben vaak een professionele basis nodig. Groeiende ondernemers hebben meer zichtbaarheid en optimalisatie nodig. Het Pro-pakket past bij een website die doorlopend moet meegroeien. Je krijgt altijd een voorstel op maat met een vaste prijs, exclusief btw.",
       },
     ],
     faqs: [
@@ -929,7 +929,7 @@ export const blogPosts = [
       {
         question: "Wijzigt dit artikel de prijzen van Vedantix?",
         answer:
-          "Nee. De actuele pakketten en prijzen staan altijd op de prijzenpagina.",
+          "Nee. Nee. Elk project krijgt een voorstel op maat met een vaste prijs.",
       },
     ],
     internalLinks: [

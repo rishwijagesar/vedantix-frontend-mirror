@@ -8,13 +8,13 @@ import { createBreadcrumbSchema, createFAQSchema } from "../utils/schema";
 
 export const FAQS = [
   ...SOFTWARE_FAQS.map((faq, index) => ({ ...faq, id: 100 + index })),
-  { id: 20, question: "Bouwt Vedantix ook AI-oplossingen en apps?", answer: "Ja. Naast websites bouwen we AI-automatiseringen, webapps, klantportalen, mobiele apps en koppelingen. Op onze dienstenpagina vind je toepassingen en scope; actuele tarieven staan op de prijzenpagina." },
+  { id: 20, question: "Bouwt Vedantix ook AI-oplossingen en apps?", answer: "Ja. Naast websites bouwen we AI-automatiseringen, webapps, klantportalen, mobiele apps en koppelingen. Je krijgt altijd een voorstel op maat met een vaste prijs, exclusief btw." },
   { id: 21, question: "Zijn gebruikskosten van AI en apps inbegrepen?", answer: "Bij maatwerk software benoemt de offerte wat het vaste maandbedrag dekt: functionaliteit, hosting, opslag, onderhoud en support binnen de afgesproken scope. Inbegrepen modelgebruik, externe licenties en eventueel extra verbruik leggen we vooraf vast. Losse diensten hebben hun eigen scope." },
   {
     id: 1,
     question: "Wat kost een website bij Vedantix?",
     answer:
-      "De actuele prijzen van Starter, Growth en Pro vind je op onze prijzenpagina. Er is geen verplicht maandabonnement. Hosting, zakelijke e-mail en groeidiensten kies je los wanneer je ze nodig hebt.",
+      "Dat hangt af van wat je nodig hebt. Na een kort gesprek krijg je een voorstel op maat met een vaste prijs. Er is geen verplicht maandabonnement. Hosting, zakelijke e-mail en groeidiensten kies je los wanneer je ze nodig hebt.",
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ export const FAQS = [
     id: 4,
     question: "Moet ik een maandabonnement afsluiten?",
     answer:
-      "Nee. De website betaal je eenmalig en er is geen verplicht maandabonnement. Het actuele hostingtarief staat op de prijzenpagina. Wil je dat Vedantix structureel aan SEO, lokale vindbaarheid of AI-vindbaarheid werkt, dan kun je optioneel een groeipakket kiezen.",
+      "Nee. De website betaal je eenmalig en er is geen verplicht maandabonnement. Hosting en onderhoud nemen we op in je voorstel op maat. Wil je dat Vedantix structureel aan SEO, lokale vindbaarheid of AI-vindbaarheid werkt, dan kun je optioneel een groeipakket kiezen.",
   },
   {
     id: 5,
@@ -44,13 +44,13 @@ export const FAQS = [
     id: 6,
     question: "Wat kost hosting bij Vedantix?",
     answer:
-      "Het actuele tarief voor hosting staat op onze prijzenpagina. Een domeinnaam, zakelijke mailboxen en uitzonderlijk zwaar gebruik kunnen apart worden berekend wanneer dat van toepassing is.",
+      "Hosting en onderhoud nemen we op in je voorstel op maat. Een domeinnaam, zakelijke mailboxen en uitzonderlijk zwaar gebruik kunnen apart worden berekend wanneer dat van toepassing is.",
   },
   {
     id: 7,
     question: "Wat kost een zakelijk e-mailadres?",
     answer:
-      "Het actuele tarief per zakelijke mailbox staat op de prijzenpagina. Zo kun je bijvoorbeeld werken met info@jouwbedrijf.nl of afspraken@jouwbedrijf.nl.",
+      "Zakelijke mailboxen nemen we op in je voorstel op maat. Zo kun je bijvoorbeeld werken met info@jouwbedrijf.nl of afspraken@jouwbedrijf.nl.",
   },
   {
     id: 8,
@@ -408,7 +408,7 @@ export default function FAQ() {
           id="faq-title"
           eyebrow="Veelgestelde vragen"
           title={<>Antwoord op je <span className="vx-grad">vragen</span></>}
-          lead="Over software op maat, bedrijfsscans, maandkosten, beheer, websiteprijzen, hosting en vindbaarheid."
+          lead="Over software op maat, bedrijfsscans, maandkosten, beheer, websites, hosting en vindbaarheid."
         />
 
         <main className="faq-content">

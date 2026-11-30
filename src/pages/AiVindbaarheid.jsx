@@ -24,7 +24,7 @@ const canonical = "https://vedantix.nl/ai-vindbaarheid";
 const SERVICES = [
   {
     title: "Webdesign en ontwikkeling",
-    text: "Professionele, snelle en mobielvriendelijke websitepakketten met actuele prijzen op onze prijzenpagina, gericht op duidelijke contactmomenten en zonder verplicht maandabonnement.",
+    text: "Professionele, snelle en mobielvriendelijke websitepakketten, gericht op duidelijke contactmomenten en zonder verplicht maandabonnement.",
     icon: Globe2,
   },
   {
@@ -104,12 +104,12 @@ const FAQS = [
   {
     question: "Levert Vedantix ook hosting en technisch onderhoud?",
     answer:
-      "Ja. Bekijk de actuele hostingtarieven op onze prijzenpagina. Technische ondersteuning en wijzigingen kunnen los worden afgenomen, zodat je niet verplicht bent om een groot serviceabonnement te nemen.",
+      "Ja. Hosting en onderhoud nemen we op in je voorstel op maat. Technische ondersteuning en wijzigingen kunnen los worden afgenomen, zodat je niet verplicht bent om een groot serviceabonnement te nemen.",
   },
   {
     question: "Wat kost een website bij Vedantix?",
     answer:
-      "Bekijk de actuele prijzen van Starter, Growth en Pro op onze prijzenpagina. Er is geen verplicht maandabonnement. Growth en Pro bevatten oplopend meer SEO, AEO en AI-vindbaarheidsbasis, terwijl doorlopende groei optioneel blijft.",
+      "Dat hangt af van wat je nodig hebt. Na een kort gesprek krijg je een voorstel op maat met een vaste prijs. Er is geen verplicht maandabonnement. Growth en Pro bevatten oplopend meer SEO, AEO en AI-vindbaarheidsbasis, terwijl doorlopende groei optioneel blijft.",
   },
   {
     question: "Hoe maakt Vedantix een website beter vindbaar in AI-tools?",

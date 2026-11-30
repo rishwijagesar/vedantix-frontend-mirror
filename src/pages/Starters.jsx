@@ -160,14 +160,15 @@ function WAWidget() {
 
 
 export default function Starters() {
-  const { data: products, loading: pricesLoading, error: pricesError } = usePublicContent(fetchPublicCatalog);
+  const { data: products } = usePublicContent(fetchPublicCatalog);
   const codes = { starter: "STARTER", business: "GROWTH", premium: "PRO" };
   const PACKAGES = PACKAGE_DETAILS.flatMap(details => {
     const product = products.find(p => p.code === codes[details.id]);
     return product ? [{ ...details, name: product.name, price: Number(product.price_ex_vat) }] : [];
   });
   const extraPrice = products.find(p => p.code === "CONFIGURATOR_EXTRA")?.price_ex_vat ?? null;
-  const priceLabel = value => value === null ? "Op aanvraag" : new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(value);
+  // Publieke pagina's tonen geen bedragen: elk project krijgt een voorstel op maat.
+  const priceLabel = () => "Op aanvraag";
 
   const urlParams = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search);
   const urlPakket = urlParams.get("pakket");
@@ -400,7 +401,7 @@ export default function Starters() {
                 <p style={{ fontWeight: 700, color: "#0369a1", marginBottom: 4 }}>
                   💡 Aanbevolen voor {SUGGESTIONS[branche]?.icon} {SUGGESTIONS[branche]?.label}
                 </p>
-                <p style={{ color: "#0c4a6e", fontSize: "0.85rem", marginBottom: 16 }}>Elke extra functie kost {priceLabel(extraPrice)}. Klik aan wat je wil.</p>
+                <p style={{ color: "#0c4a6e", fontSize: "0.85rem", marginBottom: 16 }}>Klik aan wat je wil. De prijs stemmen we af in je voorstel op maat.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                   {currentSuggestions.map(f => (
                     <button key={f} className={`feat-chip ${selectedFeatures.includes(f) ? "selected" : ""}`} onClick={() => toggleFeature(f)}>
@@ -412,9 +413,9 @@ export default function Starters() {
             )}
 
             <h3 style={{ fontWeight: 700, marginBottom: 6 }}>Kies je basispakket</h3>
-            <p style={{ color: "#6b7280", fontSize: "0.85rem", marginBottom: 16 }}>Hosting, e-mail en groeidiensten zijn apart te kiezen. Bekijk de actuele tarieven op de prijzenpagina.</p>
+            <p style={{ color: "#6b7280", fontSize: "0.85rem", marginBottom: 16 }}>Hosting, e-mail en groeidiensten zijn apart te kiezen. Je krijgt altijd een voorstel op maat met een vaste prijs, exclusief btw.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 32 }}>
-              {pricesLoading ? <p>Actuele prijzen laden…</p> : null}{pricesError ? <p role="alert">De actuele prijzen zijn tijdelijk niet beschikbaar. Vraag een offerte aan.</p> : null}{PACKAGES.map(pkg => (
+              {PACKAGES.map(pkg => (
                 <div key={pkg.id} className={`pkg-card ${selectedPackage===pkg.id?"selected":""}`} onClick={() => setSelectedPackage(pkg.id)}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
                     <div>
