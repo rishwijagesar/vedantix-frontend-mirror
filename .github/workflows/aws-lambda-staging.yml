@@ -76,6 +76,11 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      - name: Login to Amazon ECR Public (higher pull limits, best effort)
+        continue-on-error: true
+        run: |
+          aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws
+
       - name: Build and push immutable image
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
