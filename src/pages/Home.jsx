@@ -20,7 +20,6 @@ import { SOFTWARE_TITLE, SOFTWARE_DESCRIPTION, SOFTWARE_FAQS, SCAN_URL } from ".
 import { CLIENT_PHOTOS, COMMITMENTS, PAIN_POINTS } from "../data/proof";
 import NavBar from "../components/NavBar";
 import SEO from "../components/SEO";
-import CatalogPrice from "../components/CatalogPrice";
 import JotformReviewWidget from "../components/JotformReviewWidget";
 import Hero from "../components/home/Hero";
 import AppMock from "../components/home/AppMock";
@@ -245,14 +244,14 @@ export default function Home({ initialCases = null }) {
                 <article className="vx-card vx-path">
                   <span className="vx-path__tag vx-path__tag--soft">Voor zelfstandigen en starters</span>
                   <h3 className="vx-h2 vx-path__title">Website laten maken</h3>
-                  <p className="vx-path__price">Starter: <CatalogPrice code="STARTER" /></p>
-                  <p className="vx-card__text">Vaste prijzen per pakket en geen verplicht maandabonnement. Hosting en onderhoud kies je zelf erbij.</p>
+                  <p className="vx-path__price">Voorstel op maat</p>
+                  <p className="vx-card__text">Een website die past bij jouw bedrijf, met een vaste prijs die we vooraf samen afspreken. Hosting en onderhoud kies je zelf erbij.</p>
                   <ul className="vx-checks">
-                    <li><Check aria-hidden="true" />Pakketten Starter, Growth en Pro</li>
+                    <li><Check aria-hidden="true" />Afgestemd op jouw wensen en budget</li>
                     <li><Check aria-hidden="true" />Gericht op lokale vindbaarheid</li>
-                    <li><Check aria-hidden="true" />Vaste prijzen, vooraf bekend</li>
+                    <li><Check aria-hidden="true" />Vaste prijs, vooraf afgesproken</li>
                   </ul>
-                  <a className="vx-btn vx-btn--outline vx-btn--block" href="/prijzen">Bekijk alle prijzen <ArrowRight aria-hidden="true" /></a>
+                  <a className="vx-btn vx-btn--outline vx-btn--block" href="/contact#contact-form">Vraag een voorstel aan <ArrowRight aria-hidden="true" /></a>
                 </article>
               </div>
             </div>

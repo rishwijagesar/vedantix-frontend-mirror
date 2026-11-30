@@ -88,7 +88,7 @@ export default function Resultaten({ initialCases = null }) {
             lead="Bekijk de websites die we hebben gebouwd, lees wat er is gerealiseerd en ontdek welke aanpak bij jouw bedrijf past."
             actions={<>
               <a href="/online-groei-audit" className="vx-btn vx-btn--primary">Vraag een gratis Online Groei Audit aan <ArrowRight aria-hidden="true" /></a>
-              <Link to="/prijzen" className="vx-btn vx-btn--ghost">Bekijk pakketten</Link>
+              <Link to="/contact#contact-form" className="vx-btn vx-btn--ghost">Neem contact op</Link>
             </>}
           >
             <ul className="vx-pagehero__facts" aria-label="Waar we aan werken">

@@ -1,13 +1,10 @@
-import { publicHead } from "@/lib/public-head";
-import { createFileRoute } from "@tanstack/react-router";
-import { fetchPublicCatalog } from "@/lib/public-content";
-import Page from "@/pages/Prijzen";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// De prijzenpagina's zijn bewust offline gehaald: Vedantix werkt met een voorstel op maat per klant.
+// Oude links en zoekresultaten sturen we permanent door naar het contactformulier.
 export const Route = createFileRoute("/prijzen_/websites")({
-  loader: () => fetchPublicCatalog().catch(() => null),
-  staleTime: 0,
-  head: () => publicHead("Websiteprijzen: eenmalig of per maand | Vedantix", "Websitepakketten met een vaste eenmalige prijs, of lage opstartkosten plus een vast maandbedrag inclusief hosting, onderhoud en kleine aanpassingen.", "/prijzen/websites"),
-  component: function PricingRoute() {
-    return <Page initialProducts={Route.useLoaderData()} view="websites" />;
+  beforeLoad: () => {
+    throw redirect({ to: "/contact", hash: "contact-form", statusCode: 301 });
   },
+  component: () => null,
 });

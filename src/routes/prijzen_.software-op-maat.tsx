@@ -1,13 +1,10 @@
-import { publicHead } from "@/lib/public-head";
-import { createFileRoute } from "@tanstack/react-router";
-import { fetchPublicCatalog } from "@/lib/public-content";
-import Page from "@/pages/Prijzen";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// De prijzenpagina's zijn bewust offline gehaald: Vedantix werkt met een voorstel op maat per klant.
+// Oude links en zoekresultaten sturen we permanent door naar het contactformulier.
 export const Route = createFileRoute("/prijzen_/software-op-maat")({
-  loader: () => fetchPublicCatalog().catch(() => null),
-  staleTime: 0,
-  head: () => publicHead("Software op maat: zo werkt de prijs | Vedantix", "Bedrijfssoftware op maat met opstartkosten en een vast maandbedrag op offerte na een bedrijfsscan. Bekijk ook de vanafprijzen van afgebakende diensten.", "/prijzen/software-op-maat"),
-  component: function PricingRoute() {
-    return <Page initialProducts={Route.useLoaderData()} view="software" />;
+  beforeLoad: () => {
+    throw redirect({ to: "/contact", hash: "contact-form", statusCode: 301 });
   },
+  component: () => null,
 });

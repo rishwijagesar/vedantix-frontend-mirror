@@ -363,12 +363,12 @@ export default function VedantixHome() {
         <div className="center">
           <span className="tag">Prijzen</span>
           <h2>Transparante prijzen,<br/>geen verrassingen</h2>
-          <p className="sub">Websitepakketten zijn eenmalig, zonder verplicht maandabonnement. Hosting, zakelijke e-mail en optionele groei staan met hun actuele prijzen op /prijzen. Software op maat heeft opstartkosten en een vast maandbedrag op offerte.</p>
+          <p className="sub">Websitepakketten zijn eenmalig, zonder verplicht maandabonnement. Software op maat heeft opstartkosten en een vast maandbedrag op offerte.</p>
         </div>
         <div className="pgrid">
           <div className="pc">
             <div className="pn">Starter</div>
-            <div className="pp"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="pp"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="pd">Eenmalig — ideaal voor starters</div>
             <ul className="pl">
               <li>1-pagina professionele website</li><li>Mobielvriendelijk design</li>
@@ -380,7 +380,7 @@ export default function VedantixHome() {
           <div className="pc hot">
             <div className="hbadge2">GROWTH</div>
             <div className="pn">Growth</div>
-            <div className="pp"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="pp"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="pd">Eenmalig — voor groeiende bedrijven</div>
             <ul className="pl">
               <li>Tot 5 pagina's</li><li>Mobielvriendelijk design</li>
@@ -392,7 +392,7 @@ export default function VedantixHome() {
           </div>
           <div className="pc">
             <div className="pn">Pro</div>
-            <div className="pp"><a href="/prijzen">Actuele prijs</a></div>
+            <div className="pp"><a href="/contact#contact-form">Prijs op aanvraag</a></div>
             <div className="pd">Eenmalig — voor serieuze ondernemers</div>
             <ul className="pl">
               <li>Tot 10 pagina's</li><li>Custom design op maat</li>

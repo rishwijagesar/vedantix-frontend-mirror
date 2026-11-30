@@ -805,7 +805,6 @@ export default function Proces() {
             lead="Eerst begrijpen wat jouw bedrijf nodig heeft, daarna helder afspreken en in fases bouwen. Je krijgt een concreet voorstel met opstartkosten en een vast maandbedrag voor de afgesproken dienstverlening."
             actions={<>
               <Link className="vx-btn vx-btn--primary" to={SCAN_URL}>Plan een bedrijfsscan <ArrowRight size={18} aria-hidden="true" /></Link>
-              <Link className="vx-btn vx-btn--ghost" to="/prijzen">Bekijk prijzen</Link>
             </>}
             aside={<>
               <p className="vx-pagehero__aside-title">Zo groeit je software mee</p>
@@ -950,11 +949,8 @@ export default function Proces() {
                 </div>
 
                 <div className="proces-actions" aria-label="Volgende stap">
-                  <Link className="proces-btn proces-btn-primary" to="/prijzen">
-                    Bekijk onze pakketten <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <Link className="proces-btn proces-btn-secondary" to="/contact#contact-form">
-                    Plan een bedrijfsscan
+                  <Link className="proces-btn proces-btn-primary" to="/contact#contact-form">
+                    Plan een bedrijfsscan <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
               </div>

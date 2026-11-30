@@ -166,7 +166,7 @@ export const SERVICES = [
       "Testen op afgesproken apparaten en platformversies.",
       "Begeleiding bij storevoorbereiding, overdracht en onderhoudsplanning."
     ],
-    "scope": "De vanafprijs geldt voor één eenvoudig kernproces met maximaal 5 schermen op een gedeelde codebasis. Een backend, accounts, betalingen, offline synchronisatie en externe koppelingen worden apart begroot. Developeraccounts, storekosten en doorlopende updates zijn niet inbegrepen. Toelating in appstores wordt door Apple en Google beoordeeld.",
+    "scope": "De prijs hangt af van het aantal processen en schermen; je krijgt vooraf een voorstel op maat. Een backend, accounts, betalingen, offline synchronisatie en externe koppelingen worden apart begroot. Developeraccounts, storekosten en doorlopende updates zijn niet inbegrepen. Toelating in appstores wordt door Apple en Google beoordeeld.",
     "faqs": [
       {
         "question": "Heb ik echt een mobiele app nodig?",
@@ -207,7 +207,7 @@ export const SERVICES = [
       "Testen van een afgesproken datastroom en documentatie voor beheer.",
       "Optioneel periodieke controles en onderhoud voor de opgeleverde oplossing."
     ],
-    "scope": "De vanafprijs voor een koppeling geldt voor één richting tussen twee bestaande systemen met beschikbare API’s en één gegevenssoort. Historische migratie, complexe mapping en tweerichtingssynchronisatie vallen erbuiten. Licenties en verbruik van externe diensten zijn apart. Technisch Beheer Basis omvat één maandelijkse controle en maximaal 30 minuten kleine wijzigingen aan één afgesproken oplossing; geen 24/7-servicedienst.",
+    "scope": "De prijs hangt af van de systemen en het aantal richtingen; je krijgt vooraf een voorstel op maat. Historische migratie, complexe mapping en tweerichtingssynchronisatie vallen erbuiten. Licenties en verbruik van externe diensten zijn apart. Technisch Beheer Basis omvat één maandelijkse controle en maximaal 30 minuten kleine wijzigingen aan één afgesproken oplossing; geen 24/7-servicedienst.",
     "faqs": [
       {
         "question": "Kunnen alle systemen gekoppeld worden?",

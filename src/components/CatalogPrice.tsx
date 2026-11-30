@@ -1,9 +1,4 @@
-import { fetchPublicCatalog } from "../lib/public-content";
-import { usePublicContent } from "../lib/use-public-content";
-export default function CatalogPrice({ code }: { code: string }) {
-  const { data } = usePublicContent(fetchPublicCatalog);
-  const product = data.find(p => p.code === code);
-  if (!product) return <a href="/prijzen">Actuele prijs</a>;
-  const money = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" });
-  return <span>{money.format(product.price_ex_vat)}</span>;
+// Vedantix werkt met een voorstel op maat per klant; publieke pagina's tonen geen bedragen.
+export default function CatalogPrice(_props: { code?: string }) {
+  return <a href="/contact#contact-form">Prijs op aanvraag</a>;
 }

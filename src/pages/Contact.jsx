@@ -725,9 +725,6 @@ export default function Contact() {
                   Je hoeft je bedrijf niet rond losse tools te organiseren. We onderzoeken wat in één applicatie kan samenkomen en wat je beter behoudt. Voor maatwerk leggen we opstartkosten, het vaste maandbedrag, inbegrepen gebruik, beheer en uitbreiding vooraf vast.
                 </p>
                 <div className="contact-link-row" aria-label="Relevante pagina's">
-                  <Link className="contact-link-pill" to="/prijzen">
-                    Pakketten bekijken
-                  </Link>
                   <Link className="contact-link-pill" to="/proces">
                     Werkwijze bekijken
                   </Link>

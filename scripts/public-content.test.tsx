@@ -79,10 +79,10 @@ describe("Service expansion uses the current catalog", () => {
     const changed=renderToStaticMarkup(<ServiceDetail slug="ai-oplossingen" initialProducts={[{...ai,price_ex_vat:1111.11,price_incl_vat:1344.44}]}/>);
     expect(changed).not.toContain("1.111,11"); expect(changed).not.toContain("1.344,44"); expect(changed).not.toContain("1.001,23");
   });
-  test("an unavailable service price leaves useful content and an enquiry path without inventing an amount", () => {
+  test("service pages never show an amount and point to a custom proposal and an enquiry path without inventing an amount", () => {
     const html=renderToStaticMarkup(<ServiceDetail slug="mobiele-apps" initialProducts={[]}/>);
-    expect(html).toContain("De actuele prijs is op aanvraag");
-    expect(html).toContain("href=\"/contact\"");
+    expect(html).toContain("Een voorstel op maat");
+    expect(html).toContain("href=\"/contact#contact-form\"");
     expect(html).not.toContain('class="service-price"');
     expect(html).toContain("Veelgestelde vragen");
   });

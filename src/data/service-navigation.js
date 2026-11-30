@@ -1,7 +1,7 @@
 export const SERVICE_GROUPS = [
   { name: "Websites & hosting", items: [
     { label: "Website design / website laten maken", href: "/website-laten-maken", description: "Een sterke website voor jouw bedrijf", icon: "Globe2" },
-    { label: "Hosting & zakelijke e-mail", href: "/prijzen/beheer-onderhoud#hosting", description: "Een betrouwbare basis voor je website en mailbox", icon: "Server" },
+    { label: "Hosting & zakelijke e-mail", href: "/onderhoud-support#hosting", description: "Een betrouwbare basis voor je website en mailbox", icon: "Server" },
     { label: "Onderhoud & support", href: "/onderhoud-support", description: "Heldere afspraken over updates en ondersteuning", icon: "Wrench" },
   ] },
   { name: "Software & AI", items: [
@@ -16,10 +16,4 @@ export const SERVICE_GROUPS = [
     { label: "Online marketing & advertenties", href: "/online-marketing", description: "Campagnes met een afgesproken doel en budget", icon: "Megaphone" },
     { label: "AI-marketing met ChatGPT & Claude", href: "/ai-marketing", description: "Slim voorbereiden, menselijk controleren", icon: "Bot" },
   ] },
-];
-export const PRICE_LINKS = [
-  { label: "Prijsoverzicht", href: "/prijzen", description: "Alle prijzen op een rij", icon: "Tags" },
-  { label: "Websites", href: "/prijzen/websites", description: "Eenmalig of per maand", icon: "Monitor" },
-  { label: "Software op maat", href: "/prijzen/software-op-maat", description: "Opstartkosten en vast maandbedrag", icon: "Code" },
-  { label: "Beheer en onderhoud", href: "/prijzen/beheer-onderhoud", description: "Hosting, e-mail en technisch beheer", icon: "LifeBuoy" },
 ];

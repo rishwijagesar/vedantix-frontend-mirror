@@ -447,7 +447,7 @@ export default function WebsiteKlusbedrijf() {
               <div className="klus-secondary-highlight-box">
                 <strong>Vanaf</strong>
                 <p>
-                  Bekijk de actuele website-, hosting- en e-mailtarieven op onze prijzenpagina.
+                  Je krijgt altijd een voorstel op maat met een vaste prijs, exclusief btw.
                 </p>
               </div>
             </div>

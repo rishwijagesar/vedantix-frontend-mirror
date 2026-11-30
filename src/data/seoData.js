@@ -887,7 +887,7 @@ export const blogPosts = [
     ],
     internalLinks: [
       { label: "Bekijk wat Vedantix oplevert", path: "/resultaten" },
-      { label: "Bekijk pakketten", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
     ],
     ctaLink: "/online-groei-audit",
     ctaLabel: "Ontdek waar je online kansen mist →",
@@ -917,7 +917,7 @@ export const blogPosts = [
       {
         title: "Kies een pakket dat past bij je fase",
         text:
-          "Starters hebben vaak een professionele basis nodig. Groeiende ondernemers hebben meer zichtbaarheid en optimalisatie nodig. Het Pro-pakket past bij een website die doorlopend moet meegroeien. Actuele prijzen staan altijd op de prijzenpagina.",
+          "Starters hebben vaak een professionele basis nodig. Groeiende ondernemers hebben meer zichtbaarheid en optimalisatie nodig. Het Pro-pakket past bij een website die doorlopend moet meegroeien. Je krijgt altijd een voorstel op maat met een vaste prijs, exclusief btw.",
       },
     ],
     faqs: [
@@ -929,11 +929,11 @@ export const blogPosts = [
       {
         question: "Wijzigt dit artikel de prijzen van Vedantix?",
         answer:
-          "Nee. De actuele pakketten en prijzen staan altijd op de prijzenpagina.",
+          "Nee. Nee. Elk project krijgt een voorstel op maat met een vaste prijs.",
       },
     ],
     internalLinks: [
-      { label: "Bekijk alle pakketten en prijzen", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
       { label: "Plan een kennismaking", path: "/contact" },
     ],
     ctaLink: "/online-groei-audit",
@@ -1168,7 +1168,7 @@ export const blogPosts = [
       },
     ],
     internalLinks: [
-      { label: "Bekijk pakketten", path: "/prijzen" },
+      { label: "Vraag een voorstel aan", path: "/contact" },
       { label: "Bekijk waarom Vedantix anders is", path: "/groeimodel" },
     ],
     ctaLink: "/online-groei-audit",
@@ -1343,7 +1343,6 @@ export const blogPosts = [
 
 export const basePages = [
   { path: "/", priority: "1.0" },
-  { path: "/prijzen", priority: "0.8" },
   { path: "/resultaten", priority: "0.8" },
   { path: "/online-groei-audit", priority: "0.9" },
   { path: "/ai-vindbaarheid", priority: "0.9" },

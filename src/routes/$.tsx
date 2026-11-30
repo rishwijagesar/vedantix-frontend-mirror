@@ -10,7 +10,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 const LEGACY_REDIRECTS: Record<string, string> = {
   "/home": "/",
   "/planning": "/planning",
-  "/prijzen": "/prijzen",
+  "/prijzen": "/contact",
   "/privacy": "/privacy",
   "/groeimodel": "/groeimodel",
   "/proces": "/proces",
@@ -27,7 +27,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/bedrijfsscan": "/bedrijfsscan",
   "/resultaten": "/resultaten",
   "/blog": "/blog",
-  "/pakketvergelijking": "/prijzen",
+  "/pakketvergelijking": "/contact",
   "/online-groei-audit": "/online-groei-audit",
   "/ai-vindbaarheid": "/ai-vindbaarheid",
 
@@ -46,7 +46,7 @@ export const Route = createFileRoute("/$")({
     const key = `/${splat}`.toLowerCase();
 
     if (key === "/pakketvergelijking") {
-      throw redirect({ to: "/prijzen", hash: "vergelijk", replace: true });
+      throw redirect({ to: "/contact", hash: "contact-form", replace: true });
     }
 
     const target = LEGACY_REDIRECTS[key];

@@ -24,7 +24,7 @@ const canonical = "https://vedantix.nl/ai-vindbaarheid";
 const SERVICES = [
   {
     title: "Webdesign en ontwikkeling",
-    text: "Professionele, snelle en mobielvriendelijke websitepakketten met actuele prijzen op onze prijzenpagina, gericht op duidelijke contactmomenten en zonder verplicht maandabonnement.",
+    text: "Professionele, snelle en mobielvriendelijke websitepakketten, gericht op duidelijke contactmomenten en zonder verplicht maandabonnement.",
     icon: Globe2,
   },
   {
@@ -104,12 +104,12 @@ const FAQS = [
   {
     question: "Levert Vedantix ook hosting en technisch onderhoud?",
     answer:
-      "Ja. Bekijk de actuele hostingtarieven op onze prijzenpagina. Technische ondersteuning en wijzigingen kunnen los worden afgenomen, zodat je niet verplicht bent om een groot serviceabonnement te nemen.",
+      "Ja. Hosting en onderhoud nemen we op in je voorstel op maat. Technische ondersteuning en wijzigingen kunnen los worden afgenomen, zodat je niet verplicht bent om een groot serviceabonnement te nemen.",
   },
   {
     question: "Wat kost een website bij Vedantix?",
     answer:
-      "Bekijk de actuele prijzen van Starter, Growth en Pro op onze prijzenpagina. Er is geen verplicht maandabonnement. Growth en Pro bevatten oplopend meer SEO, AEO en AI-vindbaarheidsbasis, terwijl doorlopende groei optioneel blijft.",
+      "Dat hangt af van wat je nodig hebt. Na een kort gesprek krijg je een voorstel op maat met een vaste prijs. Er is geen verplicht maandabonnement. Growth en Pro bevatten oplopend meer SEO, AEO en AI-vindbaarheidsbasis, terwijl doorlopende groei optioneel blijft.",
   },
   {
     question: "Hoe maakt Vedantix een website beter vindbaar in AI-tools?",
@@ -173,8 +173,8 @@ export default function AiVindbaarheid() {
                   Zo krijgen bezoekers, zoekmachines en AI-systemen een helder beeld van jouw expertise.
                 </p>
                 <div className="ai-actions">
-                  <Link className="ai-btn ai-btn-primary" to="/prijzen">
-                    Bekijk prijzen
+                  <Link className="ai-btn ai-btn-primary" to="/contact#contact-form">
+                    Vraag een voorstel aan
                   </Link>
                   <a
                     className="ai-btn ai-btn-secondary"
@@ -255,7 +255,7 @@ export default function AiVindbaarheid() {
             </div>
           </section>
 
-          <section className="ai-section" aria-labelledby="ai-approach-title"><div className="ai-shell"><div className="ai-section-heading"><div className="ai-kicker">Onze aanpak</div><h2 id="ai-approach-title">Van zoekvraag naar een bruikbaar antwoord.</h2><p>We kiezen de vragen die passen bij jouw diensten en klanten. Vervolgens verbeteren we de relevante pagina’s: met concrete uitleg, voorbeelden, duidelijke kosten en bronnen waar die nodig zijn. We controleren technische toegankelijkheid en houden bedrijfsgegevens consistent.</p><p>De inhoudelijke basis blijft SEO. Google beschrijft dat er voor zijn AI-functies geen speciale bestanden of aparte schema’s vereist zijn. AEO, GEO en AIO zijn overlappende werkwijzen; AIO gebruiken we hier als brede term voor AI-optimalisatie.</p><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noreferrer">Lees de uitleg van Google over AI-functies en je website ↗</a></div><div className="ai-actions"><Link className="ai-btn ai-btn-primary" to="/prijzen">Bekijk vindbaarheidspakketten</Link><Link className="ai-btn ai-btn-secondary" to="/ai-oplossingen">AI inzetten in je bedrijf</Link></div></div></section>
+          <section className="ai-section" aria-labelledby="ai-approach-title"><div className="ai-shell"><div className="ai-section-heading"><div className="ai-kicker">Onze aanpak</div><h2 id="ai-approach-title">Van zoekvraag naar een bruikbaar antwoord.</h2><p>We kiezen de vragen die passen bij jouw diensten en klanten. Vervolgens verbeteren we de relevante pagina’s: met concrete uitleg, voorbeelden, duidelijke kosten en bronnen waar die nodig zijn. We controleren technische toegankelijkheid en houden bedrijfsgegevens consistent.</p><p>De inhoudelijke basis blijft SEO. Google beschrijft dat er voor zijn AI-functies geen speciale bestanden of aparte schema’s vereist zijn. AEO, GEO en AIO zijn overlappende werkwijzen; AIO gebruiken we hier als brede term voor AI-optimalisatie.</p><a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noreferrer">Lees de uitleg van Google over AI-functies en je website ↗</a></div><div className="ai-actions"><Link className="ai-btn ai-btn-primary" to="/contact#contact-form">Vraag een voorstel aan</Link><Link className="ai-btn ai-btn-secondary" to="/ai-oplossingen">AI inzetten in je bedrijf</Link></div></div></section>
           <section className="ai-section" aria-labelledby="ai-faq-title">
             <div className="ai-shell ai-faq-wrap">
               <div className="ai-section-heading">

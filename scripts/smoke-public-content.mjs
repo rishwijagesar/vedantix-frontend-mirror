@@ -17,17 +17,16 @@ for(const missing of ["/deze-pagina-bestaat-niet","/blog/bestaat-niet","/website
   const r=await fetch(site+missing,{cache:"no-store",redirect:"manual"});
   assert.equal(r.status,404,missing+" must return 404");
 }
-const pricing=await page("/prijzen/websites");
-assert(!/incl\. btw|inclusief btw/i.test(pricing),"pricing page must only show prices excluding VAT");
-await page("/prijzen"); await page("/prijzen/software-op-maat"); await page("/prijzen/beheer-onderhoud");
-for(const p of products.filter(p=>p.category==="WEBSITE")){
-  assert(pricing.includes(money(p.price_ex_vat)),p.code+" excluding VAT missing from rendered page");
+for(const retired of ["/prijzen","/prijzen/websites","/prijzen/software-op-maat","/prijzen/beheer-onderhoud"]){
+  const r=await fetch(site+retired,{cache:"no-store",redirect:"manual"});
+  assert([301,302,307,308].includes(r.status),retired+" must redirect to /contact");
+  assert((r.headers.get("location")||"").includes("/contact"),retired+" must redirect to /contact");
 }
 for(const [path,flag] of [["/","show_on_home"],["/resultaten","show_on_results"]]){
   const html=await page(path);
   for(const c of cases.filter(c=>c[flag])) assert(html.includes(c.name),path+" missing published case "+c.name);
 }
-console.log("Production public catalog amounts/VAT and published customer cases verified.");
+console.log("Retired pricing pages redirect to contact; published customer cases verified.");
 
 const documentsEndpoint="https://zxnexwqvoznmirajhgxj.supabase.co/functions/v1/billing-documents";
 const terms=await fetch(documentsEndpoint+"?mode=terms");

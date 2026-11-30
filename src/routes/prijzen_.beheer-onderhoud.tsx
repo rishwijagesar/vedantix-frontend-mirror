@@ -1,13 +1,10 @@
-import { publicHead } from "@/lib/public-head";
-import { createFileRoute } from "@tanstack/react-router";
-import { fetchPublicCatalog } from "@/lib/public-content";
-import Page from "@/pages/Prijzen";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// De prijzenpagina's zijn bewust offline gehaald: Vedantix werkt met een voorstel op maat per klant.
+// Oude links en zoekresultaten sturen we permanent door naar het contactformulier.
 export const Route = createFileRoute("/prijzen_/beheer-onderhoud")({
-  loader: () => fetchPublicCatalog().catch(() => null),
-  staleTime: 0,
-  head: () => publicHead("Beheer, onderhoud en hosting: prijzen | Vedantix", "Losse prijzen voor hosting, zakelijke e-mail, technisch beheer, groeipakketten en ondersteuning voor je website of applicatie.", "/prijzen/beheer-onderhoud"),
-  component: function PricingRoute() {
-    return <Page initialProducts={Route.useLoaderData()} view="beheer" />;
+  beforeLoad: () => {
+    throw redirect({ to: "/contact", hash: "contact-form", statusCode: 301 });
   },
+  component: () => null,
 });

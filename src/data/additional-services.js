@@ -43,11 +43,11 @@ export const ADDITIONAL_SERVICES = [
       { title: "Beheer afgestemd op jouw oplossing", text: "We bekijken de techniek, gebruikte diensten en toegang. In het beheervoorstel leggen we werkzaamheden en verantwoordelijkheden vast, afgestemd op de website of applicatie.", items: ["Updates en monitoring volgens afgesproken momenten.", "Toegangsrechten en MFA waar passend.", "Back-ups en hersteltests met afgesproken frequenties en bewaartermijnen."] },
       { title: "Support en uitbreiding met overzicht", text: "We leggen contactkanalen, opvolging en inbegrepen werk vast. Nieuwe functies of grotere wijzigingen worden vooraf beoordeeld en begroot. Documentatie, instructies en export krijgen een plek in de beheerafspraken.", items: ["Een heldere taakverdeling bij vragen en incidenten.", "Afspraken over inbegrepen kleine wijzigingen en extra werk.", "Documentatie en overdracht of export volgens afspraak."] },
     ],
-    scope: "Onderhoud en support worden op offerte of binnen de afgesproken softwaredienstverlening vastgelegd. Werkzaamheden, inbegrepen gebruik, contactmomenten, opvolging, kosten en uitbreiding staan vooraf vast. Hosting, mailboxen en externe abonnementen hebben hun eigen scope en tarieven; de actuele losse diensten vind je op de prijzenpagina.",
+    scope: "Onderhoud en support worden op offerte of binnen de afgesproken softwaredienstverlening vastgelegd. Werkzaamheden, inbegrepen gebruik, contactmomenten, opvolging, kosten en uitbreiding staan vooraf vast. Hosting, mailboxen en externe abonnementen nemen we op in je voorstel op maat.",
     faqs: [
       { question: "Hoe worden back-ups en hersteltests geregeld?", answer: "We spreken de frequentie, bewaartermijnen, testmomenten en verantwoordelijkheden af voor jouw project. Ook leggen we vast hoe controles worden geregistreerd." },
       { question: "Hoe vraag ik een wijziging aan?", answer: "Via het afgesproken contactkanaal. We bekijken of de wijziging binnen het inbegrepen werk valt of een aanvullend voorstel nodig heeft." },
-      { question: "Waar vind ik hosting en zakelijke e-mail?", answer: "De actuele hosting- en mailboxtarieven staan bij Hosting & uitbreidingen op de prijzenpagina. We bespreken welke diensten jouw website en team nodig hebben." },
+      { question: "Waar vind ik hosting en zakelijke e-mail?", answer: "Hosting en zakelijke mailboxen nemen we op in je voorstel op maat. We bespreken welke diensten jouw website en team nodig hebben." },
     ],
   },
 ];

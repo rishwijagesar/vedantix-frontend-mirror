@@ -346,8 +346,8 @@ export default function Groeimodel() {
                   We helpen met minder dubbel werk, samenwerken met rolrechten en
                   overzicht. AI ondersteunt het bouwen; Vedantix controleert en test.
                 </p>
-                <Link className="groei-btn groei-btn-primary" to="/prijzen">
-                  Bekijk onze pakketten <ArrowRight size={18} aria-hidden="true" />
+                <Link className="groei-btn groei-btn-primary" to="/contact#contact-form">
+                  Vraag een voorstel aan <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
             </div>
