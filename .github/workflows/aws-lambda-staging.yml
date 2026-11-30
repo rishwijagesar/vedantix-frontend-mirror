@@ -131,7 +131,7 @@ jobs:
           }
           marker="$(signed_get "$STAGING_URL/.well-known/vedantix-release.json")"
           echo "$marker" | jq -e --arg p "$EXPECTED_PLATFORM" --arg m "$EXPECTED_MARKER" '.platform == $p and .release_marker == $m' >/dev/null
-          for path in / /prijzen /online-groei-audit /admin; do
+          for path in / /contact /online-groei-audit /admin; do
             code="$(signed_code "$STAGING_URL$path")"
             test "$code" = "200"
           done
@@ -147,7 +147,7 @@ jobs:
           set -euo pipefail
           marker="$(curl --fail --silent --show-error "$LIVE_URL/.well-known/vedantix-release.json")"
           echo "$marker" | jq -e --arg p "$EXPECTED_PLATFORM" --arg m "$EXPECTED_MARKER" '.platform == $p and .release_marker == $m' >/dev/null
-          for path in / /prijzen /online-groei-audit /admin; do
+          for path in / /contact /online-groei-audit /admin; do
             code="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$LIVE_URL$path")"
             test "$code" = "200"
           done
