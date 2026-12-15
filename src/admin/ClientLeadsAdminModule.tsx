@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Copy, ExternalLink, KeyRound, Plus } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { listPortalSites, type PortalSite } from "@/portal/portal-data";
+import MetaLeadRoutesPanel from "./MetaLeadRoutesPanel";
 
 type IntakeKey = {
   id: string;
@@ -227,6 +228,7 @@ export default function ClientLeadsAdminModule() {
         </ul>
         {message && <p className="mt-3 text-sm text-red-600">{message}</p>}
       </section>
+      <MetaLeadRoutesPanel sites={sites} />
     </div>
   );
 }

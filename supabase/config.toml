@@ -75,3 +75,10 @@ verify_jwt = false
 # Public lead intake: the per-site intake key is verified server-side by client_lead_intake().
 [functions.client-lead-intake]
 verify_jwt = false
+
+# Meta webhooks: requests are authenticated with the X-Hub-Signature-256 HMAC (META_APP_SECRET).
+[functions.meta-lead-webhook]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false

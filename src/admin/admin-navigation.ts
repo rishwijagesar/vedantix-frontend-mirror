@@ -20,7 +20,7 @@ export const adminNavigation: AdminNavGroup[] = [
   { id: "sales", label: "Klanten & verkoop", items: [
     operation("customers", "Klanten", "users", "klantregister contactpersonen"),
     { id: "leads", label: "Leads & opvolging", href: "/admin/leads", icon: "target", keywords: "sales pipeline aanvragen" },
-    operation("client-leads", "Klantleads & portaal", "target", "klantenportaal leads klanten intake sleutel formulier meta whatsapp"),
+    operation("client-leads", "Klantleads & portaal", "target", "klantenportaal leads klanten intake sleutel formulier meta whatsapp advertenties lead ads"),
     billing("quotes", "Offertes", "file", "prijsopgave voorstellen"),
     billing("quote-links", "Offertelinks", "link", "offerte accepteren delen"),
     billing("contracts", "Contracten", "signature", "overeenkomst ondertekenen downloaden voorwaarden"),
