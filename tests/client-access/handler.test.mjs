@@ -28,7 +28,7 @@ function fixture(overrides={}) {
 function request(body,origin='https://vedantix.nl',token='valid-token'){
   return new Request('https://api.example.test/function',{method:'POST',headers:{origin,'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});
 }
-const invite={action:'invite',email:'client@example.test',site_slug:'sobrinas',request_id:requestId};
+const invite={action:'invite',email:'client@example.test',site_slug:'voorbeeldsalon',request_id:requestId};
 test('unverified bearer and untrusted origin cannot run database commands or email',async()=>{
   const f=fixture();
   assert.equal((await f.admin(request(invite,'https://vedantix.nl','invalid'))).status,403);
@@ -43,7 +43,7 @@ test('list never creates tokens or sends messages',async()=>{
 test('roles, redirects, raw active values and oversized bodies are rejected',async()=>{
   const f=fixture();
   for(const body of [{...invite,role:'ADMIN'},{...invite,redirectTo:'https://attacker.test'},{action:'list',site_slug:42},
-    {action:'set_membership_active',site_slug:'sobrinas',user_id:user,active:'true',request_id:requestId},{...invite,padding:'x'.repeat(9000)}]){
+    {action:'set_membership_active',site_slug:'voorbeeldsalon',user_id:user,active:'true',request_id:requestId},{...invite,padding:'x'.repeat(9000)}]){
     assert.equal((await f.admin(request(body))).status,400);
   }
   assert.deepEqual(f.calls,[]);
@@ -86,7 +86,7 @@ test('database throttle returns 429 without delivery',async()=>{
 });
 test('public known, unknown, malformed and denied accounts return identical generic response',async()=>{
   const good=fixture();const bad=fixture({prepareRecovery:async()=>({allowed:false})});
-  const req={email:'client@example.test',site_slug:'sobrinas'};
+  const req={email:'client@example.test',site_slug:'voorbeeldsalon'};
   const known=await good.public(request(req,'https://salon.example.test'));
   const unknown=await bad.public(request({...req,email:'missing@example.test'},'https://salon.example.test'));
   const invalid=await bad.public(request({...req,email:'bad'},'https://salon.example.test'));
@@ -99,7 +99,7 @@ test('public known, unknown, malformed and denied accounts return identical gene
 test('public recovery response does not wait for SMTP, reducing enumeration timing',async()=>{
   let resolveSend;const waiting=new Promise(resolve=>{resolveSend=resolve;});
   const f=fixture({send:async()=>waiting});
-  const response=await f.public(request({email:'client@example.test',site_slug:'sobrinas'},'https://salon.example.test'));
+  const response=await f.public(request({email:'client@example.test',site_slug:'voorbeeldsalon'},'https://salon.example.test'));
   assert.equal(response.status,200);
   assert.equal(f.calls.some(x=>x.action==='finish_public'),false);
   resolveSend();await Promise.all(f.tasks);assert.equal(f.calls.at(-1).sent,true);

@@ -12,10 +12,10 @@ before(async()=>{
     create table public.site_auth_sites(slug text primary key,name text,origin text,active boolean);
     create table public.site_auth_memberships(site_slug text,user_id uuid,active boolean);
     create table public.site_auth_platform_admins(user_id uuid,active boolean);
-    insert into public.site_auth_sites values('naturehealing','Nature Healing','https://naturehealing.nl',true),('sobrinas','Sobrinas','https://sobrinas.example.test',true);`);
+    insert into public.site_auth_sites values('naturehealing','Nature Healing','https://naturehealing.nl',true),('voorbeeldsalon','Voorbeeldsalon','https://voorbeeldsalon.example.test',true);`);
   await db.query("insert into auth.users(id,email,email_confirmed_at) values($1,'admin@example.test',now()),($2,'customer@example.test',now()),($3,'foreign@example.test',now())",[admin,customer,foreign]);
   await db.query('insert into public.site_auth_platform_admins values($1,true)',[admin]);
-  await db.query("insert into public.site_auth_memberships values('naturehealing',$1,true),('sobrinas',$2,true)",[customer,foreign]);
+  await db.query("insert into public.site_auth_memberships values('naturehealing',$1,true),('voorbeeldsalon',$2,true)",[customer,foreign]);
   await db.exec(migration);
 });
 after(()=>db.close());
@@ -38,7 +38,7 @@ test('normalized exact email selects central active platformadmin or exact-site 
   for(const email of ['foreign@example.test','unknown@example.test','local@example.test']) assert.equal((await route(email)).provider,'local');
 });
 test('fixed site/origin; inactive registry denies central while preserving local route',async()=>{
-  assert.deepEqual(await route('admin@example.test','login','sobrinas'),{denied:true});
+  assert.deepEqual(await route('admin@example.test','login','voorbeeldsalon'),{denied:true});
   assert.deepEqual(await route('admin@example.test','login','naturehealing','https://attacker.test'),{denied:true});
   await db.exec("update public.site_auth_sites set active=false where slug='naturehealing'");
   assert.deepEqual(await route('admin@example.test'),{denied:true}); assert.equal((await route('local@example.test')).provider,'local');

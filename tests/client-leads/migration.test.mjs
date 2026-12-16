@@ -36,10 +36,10 @@ before(async () => {
         and ((select public.is_site_platform_admin()) or exists (select 1 from public.site_auth_memberships m
           where m.site_slug = s.slug and m.user_id = (select auth.uid()) and m.active))) $$;
     insert into public.site_auth_sites values ('naturehealing','Nature Healing','https://naturehealing.nl',true),
-      ('sobrinas','Sobrinas','https://sobrinas.example.test',true);`);
+      ('voorbeeldsalon','Voorbeeldsalon','https://voorbeeldsalon.example.test',true);`);
   await db.query("insert into auth.users values ($1,'admin@x.test'),($2,'owner@x.test'),($3,'colleague@x.test'),($4,'foreign@x.test')", [admin, owner, colleague, foreign]);
   await db.query('insert into public.site_auth_platform_admins values ($1,true)', [admin]);
-  await db.query("insert into public.site_auth_memberships values ('naturehealing',$1,true),('naturehealing',$2,true),('sobrinas',$3,true)", [owner, colleague, foreign]);
+  await db.query("insert into public.site_auth_memberships values ('naturehealing',$1,true),('naturehealing',$2,true),('voorbeeldsalon',$3,true)", [owner, colleague, foreign]);
   await db.exec(migration);
 });
 after(() => db.close());
@@ -65,7 +65,7 @@ test('only platform admin creates keys; intake stores lead for the key\'s site o
   assert.ok(stored.every(row => row.key_hash !== created.key));
 
   assert.deepEqual(await intake('vlk_wrongwrongwrongwrongwrong', { name: 'X', email: 'x@x.nl' }), { error: 'unauthorized' });
-  const ok = await intake(created.key, { source: 'META', source_ref: 'fb-1', name: 'Rishwi', email: ' RISHWI@Example.NL ', phone: '06 1234 5678<script>', interest: 'Warmtepomp', site_slug: 'sobrinas', consent_contact: true });
+  const ok = await intake(created.key, { source: 'META', source_ref: 'fb-1', name: 'Rishwi', email: ' RISHWI@Example.NL ', phone: '06 1234 5678<script>', interest: 'Warmtepomp', site_slug: 'voorbeeldsalon', consent_contact: true });
   assert.equal(ok.ok, true);
   const lead = (await db.query('select * from public.client_leads where lead_number=$1', [ok.lead_number])).rows[0];
   assert.equal(lead.site_slug, 'naturehealing');
@@ -82,23 +82,23 @@ test('only platform admin creates keys; intake stores lead for the key\'s site o
 });
 
 test('members see and update only their own site; protected columns stay fixed', async () => {
-  const key = await as(admin, async () => (await db.query("select public.create_client_lead_intake_key('sobrinas') r")).rows[0].r.key);
-  await intake(key, { name: 'Sobrinas lead', email: 's@x.nl' });
+  const key = await as(admin, async () => (await db.query("select public.create_client_lead_intake_key('voorbeeldsalon') r")).rows[0].r.key);
+  await intake(key, { name: 'Voorbeeldsalon lead', email: 's@x.nl' });
 
   await as(owner, async () => {
     const rows = (await db.query('select site_slug from public.client_leads')).rows;
     assert.ok(rows.length > 0 && rows.every(r => r.site_slug === 'naturehealing'));
-    const res = await db.query("update public.client_leads set stage='LOST' where site_slug='sobrinas'");
+    const res = await db.query("update public.client_leads set stage='LOST' where site_slug='voorbeeldsalon'");
     assert.equal(res.affectedRows, 0);
-    await assert.rejects(db.query("update public.client_leads set site_slug='sobrinas'"), /permission denied/);
-    await assert.rejects(db.query("insert into public.client_leads(site_slug,name,source) values ('sobrinas','x','MANUAL')"), /row-level security/);
+    await assert.rejects(db.query("update public.client_leads set site_slug='voorbeeldsalon'"), /permission denied/);
+    await assert.rejects(db.query("insert into public.client_leads(site_slug,name,source) values ('voorbeeldsalon','x','MANUAL')"), /row-level security/);
     await assert.rejects(db.query("insert into public.client_leads(site_slug,name,source) values ('naturehealing','x','META')"), /row-level security/);
     assert.equal((await db.query('delete from public.client_leads')).affectedRows, 0);
     await assert.rejects(db.query("update public.client_leads set won_at=now()"), /permission denied/);
   });
   await as(foreign, async () => {
     const rows = (await db.query('select site_slug from public.client_leads')).rows;
-    assert.ok(rows.every(r => r.site_slug === 'sobrinas'));
+    assert.ok(rows.every(r => r.site_slug === 'voorbeeldsalon'));
   });
 });
 
@@ -122,7 +122,7 @@ test('pipeline changes are logged by the database with actor and timestamps', as
     assert.ok(acts.every(a => a.created_by === owner));
     const members = (await db.query("select email from public.client_lead_site_members('naturehealing')")).rows.map(r => r.email);
     assert.deepEqual(members, ['colleague@x.test', 'owner@x.test']);
-    assert.equal((await db.query("select count(*)::int n from public.client_lead_site_members('sobrinas')")).rows[0].n, 0);
+    assert.equal((await db.query("select count(*)::int n from public.client_lead_site_members('voorbeeldsalon')")).rows[0].n, 0);
   });
 });
 

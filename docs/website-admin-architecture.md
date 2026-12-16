@@ -87,7 +87,7 @@ checksum in alle websites. Een klein uitroloverzicht houdt website, repository
 of Sites-project, pakketversie, releasecommit en publicatiestatus bij.
 Nature Healing krijgt een gerichte dependency-/lockfilewijziging in GitHub; de
 login-, account- en functiebehoudtests lopen vóór de bestaande publicatieroute.
-Sobrinas krijgt hetzelfde archive via het bestaande Sites-project, met preview-
+Een website op een Sites-project krijgt hetzelfde archive via dat project, met preview-
 en logincontrole vóór publicatie. Oude archives blijven beschikbaar voor terugval.
 
 Een toekomstige releasejob kan deze updatebranches en controles voorbereiden via

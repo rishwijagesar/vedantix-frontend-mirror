@@ -50,7 +50,7 @@ test('authorization denial and outage revoke fresh session and never expose toke
 });
 test('origin, request shape, provider injection, site override and body limit are rejected', async () => {
   const f = fixture(); assert.equal((await f.handler(request(input, 'https://attacker.test'))).status, 403);
-  for (const bad of [null, [], { ...input, provider: 'central' }, { ...input, site_slug: 'sobrinas' }, { ...input, password: '' }, { ...input, email: 'bad' }, { ...input, email: 'x'.repeat(33000) }]) {
+  for (const bad of [null, [], { ...input, provider: 'central' }, { ...input, site_slug: 'voorbeeldsalon' }, { ...input, password: '' }, { ...input, email: 'bad' }, { ...input, email: 'x'.repeat(33000) }]) {
     assert.equal((await f.handler(request(bad))).status, 400);
   }
   assert.equal(f.calls.length, 0);
